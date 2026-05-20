@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="勤務計算" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>勤務時間計算</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>勤務時間計算</h1>
+      <p>出勤・退勤を入力すると G/H/I/J/K 相当を自動計算します</p>
+    </div>
+    <button id="installBtn" class="install hidden">ホーム画面に追加</button>
+  </header>
+
+  <main>
+    <section class="card input-card">
+      <h2>入力</h2>
+      <div class="grid">
+        <label>日付
+          <input id="workDate" type="date" />
+        </label>
+        <label>出勤 C
+          <input id="startTime" type="time" step="60" />
+        </label>
+        <label>退勤 D
+          <input id="endTime" type="time" step="60" />
+        </label>
+      </div>
+      <div class="actions">
+        <button id="addBtn">追加・更新</button>
+        <button id="clearInputBtn" class="secondary">入力クリア</button>
+      </div>
+      <p class="note">退勤が出勤より早い時刻の場合は、翌日退勤として計算します。</p>
+    </section>
+
+    <section class="card settings-card">
+      <details>
+        <summary>時給区分・祝日設定</summary>
+        <div class="grid settings-grid">
+          <label>基本給 B1
+            <input id="rateBasic" type="number" min="0" step="0.1" />
+          </label>
+          <label>加給A C2
+            <input id="rateA" type="number" min="0" step="0.1" />
+          </label>
+          <label>深夜加給 B3
+            <input id="rateNight" type="number" min="0" step="0.1" />
+          </label>
+          <label>日祝加給 B4
+            <input id="rateHoliday" type="number" min="0" step="0.1" />
+          </label>
+        </div>
+        <label class="holidays-label">2026祝日 A列相当（1行に1日、YYYY-MM-DD）
+          <textarea id="holidays" rows="5"></textarea>
+        </label>
+        <div class="actions">
+          <button id="saveSettingsBtn" class="secondary">設定保存</button>
+          <button id="resetSettingsBtn" class="danger">初期値に戻す</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="summary">
+      <div class="summary-box"><span>総労働</span><strong id="sumHours">0:00</strong></div>
+      <div class="summary-box"><span>日給合計</span><strong id="sumPay">¥0</strong></div>
+    </section>
+
+    <section class="card table-card">
+      <div class="table-top">
+        <h2>勤務実績</h2>
+        <div class="actions compact">
+          <button id="exportBtn" class="secondary">CSV出力</button>
+          <button id="clearAllBtn" class="danger">全削除</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日付 B</th>
+              <th>出勤 C</th>
+              <th>退勤 D</th>
+              <th>基本 G<br><small>～19:45</small></th>
+              <th>A H<br><small>19:45～22:00</small></th>
+              <th>深夜 I<br><small>22:00～</small></th>
+              <th>総労働 J</th>
+              <th>日給 K</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
